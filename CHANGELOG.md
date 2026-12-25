@@ -10,11 +10,18 @@
 
 ## Version History
 
+### Pending Release
+
+### v3.14.0 - 2026-12-25
+
+- :rocket: Make requests through the `@tak-ps/etl` `fetch`, which checks every redirect and applies a request timeout
+- :bug: Encode `ShareId` when it is placed in a request path
+- :arrow_up: Update `@tak-ps/node-safeurl` to v1.11.0 - guards the connect address against DNS rebinding and drops credential headers on a cross-origin redirect
+- :rocket: Pass the tag name to the release workflow through the environment & add a `.dockerignore`
+
 ### v3.13.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
 
 ### v3.12.0 - 2026-11-17
 

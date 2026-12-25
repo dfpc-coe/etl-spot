@@ -2,7 +2,7 @@ import { Static, Type, TSchema } from '@sinclair/typebox';
 import { Value } from '@sinclair/typebox/value';
 import { Feature } from '@tak-ps/node-cot';
 import xml2js from 'xml2js';
-import ETL, { Event, SchemaType, handler as internal, local, DataFlowType, InvocationType } from '@tak-ps/etl';
+import ETL, { Event, SchemaType, handler as internal, local, DataFlowType, InvocationType, fetch } from '@tak-ps/etl';
 import moment from 'moment-timezone';
 
 export interface Share {
@@ -101,7 +101,7 @@ export default class Task extends ETL {
             obtains.push((async (): Promise<Static<typeof Feature.InputFeature>[]> => {
                 console.log(`ok - requesting ${share.ShareId}`);
 
-                const url = new URL(`/spot-main-web/consumer/rest-api/2.0/public/feed/${share.ShareId}/latest.xml`, 'https://api.findmespot.com')
+                const url = new URL(`/spot-main-web/consumer/rest-api/2.0/public/feed/${encodeURIComponent(share.ShareId)}/latest.xml`, 'https://api.findmespot.com')
                 if (share.Password) url.searchParams.append('feedPassword', share.Password);
 
                 const kmlres = await fetch(url);
